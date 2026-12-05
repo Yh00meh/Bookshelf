@@ -5,7 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -18,10 +17,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.example.bookshelf.component.BottomNavScreen
 import com.example.bookshelf.component.BookshelfBottomBar
-import com.example.bookshelf.component.SearchAppBar
-import com.example.bookshelf.component.SearchResultItem
-import com.example.bookshelf.data.local.Book
 import com.example.bookshelf.data.local.BookDatabase
+import com.example.bookshelf.nav.SearchPage
 import com.example.bookshelf.ui.theme.BookshelfTheme
 
 class MainActivity : ComponentActivity() {
@@ -34,7 +31,6 @@ class MainActivity : ComponentActivity() {
         setContent {
             BookshelfTheme {
                 var currentRoute by remember { mutableStateOf(BottomNavScreen.Search.route) }
-                var searchQuery by remember { mutableStateOf("") }
 
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
@@ -47,27 +43,14 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                 ) { innerPadding ->
-                    Column(
+                    Box(
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(innerPadding)
                     ) {
                         when (currentRoute) {
                             BottomNavScreen.Search.route -> {
-                                SearchAppBar(
-                                    text = searchQuery,
-                                    onTextChange = { searchQuery = it },
-                                    onCloseClicked = { searchQuery = "" },
-                                    onSearchClicked = { query -> },
-                                    onSearchTriggered = {}
-                                )
-                                SearchResultItem(
-                                    book = Book(
-                                        title = "Jetpack Compose Guide",
-                                        author = "Android Expert",
-                                        cover = ""
-                                    )
-                                )
+                                SearchPage()
                             }
                             BottomNavScreen.Bookshelf.route -> {
                                 Box(
